@@ -7,12 +7,21 @@ from ru.hse.OperationResponse import OperationResponse
 from ru.hse.client.ApiClient import ApiClient
 
 
-@pytest.mark.parametrize("operation", ["withdraw", "deposit"])
-def test_account_post_has_timeout_and_keeps_default_certificate_validation(operation):
+@pytest.mark.parametrize(
+    ("operation", "args", "kwargs"),
+    [
+        ("withdraw", (4.5,), {}),
+        ("deposit", (4.5,), {}),
+        ("deposit", (), {"amount": 4.5}),
+    ],
+)
+def test_account_post_has_timeout_and_keeps_default_certificate_validation(
+    operation, args, kwargs
+):
     client = ApiClient("https://example.test")
     with patch("ru.hse.client.ApiClient.requests.post") as post:
         post.return_value.text = "0"
-        response = getattr(client, operation)("customer", 12, 4.5)
+        response = getattr(client, operation)("customer", 12, *args, **kwargs)
 
     post.assert_called_once_with(
         f"https://example.test/account/{operation}",

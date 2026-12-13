@@ -5963,7 +5963,7 @@ Files skipped (0):
 Команда — `vulture tests`
 
 ```text
-tests/ru/hse/client/TestApiClient.py:14: unused attribute 'text' (60% confidence)
+tests/ru/hse/client/TestApiClient.py:23: unused attribute 'text' (60% confidence)
 tests/ru/hse/client/TestServerlessAccountManagerAuth.py:125: unused attribute 'side_effect' (60% confidence)
 tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:110: unused attribute 'side_effect' (60% confidence)
 tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:264: unused attribute 'side_effect' (60% confidence)
@@ -5984,57 +5984,17 @@ tests/ru/hse/client/TestServerlessClientIntegrationData.py:602: unused attribute
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.6
-Run started:2026-12-13 11:19:40.805447+00:00
+Run started:2026-12-13 11:29:46.259607+00:00
 
 Test results:
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/TestApiClient.py:22:4
-21	    )
-22	    assert response.code == OperationResponse.SUCCEED
-23	
-
---------------------------------------------------
->> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
-   Severity: Low   Confidence: High
-   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/TestApiClient.py:30:4
-29	
-30	    assert response.code == OperationResponse.CONNECTION_ERROR
-31	
-
---------------------------------------------------
->> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
-   Severity: Low   Confidence: High
-   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/TestApiClient.py:36:4
-35	
-36	    assert response.code == OperationResponse.INCORRECT_RESPONSE
-37	    assert response.body.code == OperationResponse.UNDEFINED_ERROR
-
---------------------------------------------------
->> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
-   Severity: Low   Confidence: High
-   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/TestApiClient.py:37:4
-36	    assert response.code == OperationResponse.INCORRECT_RESPONSE
-37	    assert response.body.code == OperationResponse.UNDEFINED_ERROR
-38	    assert response.body.body == "detail|message"
-
---------------------------------------------------
->> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
-   Severity: Low   Confidence: High
-   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/TestApiClient.py:38:4
-37	    assert response.body.code == OperationResponse.UNDEFINED_ERROR
-38	    assert response.body.body == "detail|message"
-39	    assert str(response) == "INCORRECT RESPONCE[UNDEFINED ERROR[detail|message]]"
+   Location: tests/ru/hse/client/TestApiClient.py:31:4
+30	    )
+31	    assert response.code == OperationResponse.SUCCEED
+32	
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -6042,8 +6002,48 @@ Test results:
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
    Location: tests/ru/hse/client/TestApiClient.py:39:4
-38	    assert response.body.body == "detail|message"
-39	    assert str(response) == "INCORRECT RESPONCE[UNDEFINED ERROR[detail|message]]"
+38	
+39	    assert response.code == OperationResponse.CONNECTION_ERROR
+40	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestApiClient.py:45:4
+44	
+45	    assert response.code == OperationResponse.INCORRECT_RESPONSE
+46	    assert response.body.code == OperationResponse.UNDEFINED_ERROR
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestApiClient.py:46:4
+45	    assert response.code == OperationResponse.INCORRECT_RESPONSE
+46	    assert response.body.code == OperationResponse.UNDEFINED_ERROR
+47	    assert response.body.body == "detail|message"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestApiClient.py:47:4
+46	    assert response.body.code == OperationResponse.UNDEFINED_ERROR
+47	    assert response.body.body == "detail|message"
+48	    assert str(response) == "INCORRECT RESPONCE[UNDEFINED ERROR[detail|message]]"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestApiClient.py:48:4
+47	    assert response.body.body == "detail|message"
+48	    assert str(response) == "INCORRECT RESPONCE[UNDEFINED ERROR[detail|message]]"
 
 --------------------------------------------------
 >> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
@@ -8061,7 +8061,7 @@ Test results:
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 1340
+	Total lines of code: 1349
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
@@ -8080,4 +8080,3 @@ Files skipped (0):
 ```
 
 </details>
-

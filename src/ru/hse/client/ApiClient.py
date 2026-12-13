@@ -20,7 +20,21 @@ class ApiClient(IAccountDataSource, IAuthorizationSource):
             "/account/withdraw", {"login": login, "session": session, "amount": balance}
         )
 
-    def deposit(self, login: str, session: int, balance: float) -> OperationResponse:
+    def deposit(
+        self,
+        login: str,
+        session: int,
+        balance: float | None = None,
+        *,
+        amount: float | None = None,
+    ) -> OperationResponse:
+        if balance is None:
+            if amount is None:
+                raise TypeError("deposit requires a balance or amount")
+            balance = amount
+        elif amount is not None:
+            raise TypeError("deposit accepts either balance or amount")
+
         return self._post(
             "/account/deposit", {"login": login, "session": session, "amount": balance}
         )

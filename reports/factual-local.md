@@ -10,7 +10,7 @@
 
 ```text
 All done! ✨ 🍰 ✨
-18 files would be left unchanged.
+17 files would be left unchanged.
 ```
 
 ## 2. Flake8
@@ -66,13 +66,13 @@ All done! ✨ 🍰 ✨
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.6
-Run started:2026-12-13 11:20:24.008999+00:00
+Run started:2026-12-13 11:29:35.950175+00:00
 
 Test results:
 	No issues identified.
 
 Code scanned:
-	Total lines of code: 566
+	Total lines of code: 579
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 3
 
@@ -97,7 +97,7 @@ Files skipped (0):
 Код возврата — **0**
 
 ```text
-........................................................................ [ 96%]
-...                                                                      [100%]
-75 passed in 5.82s
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 5.88s
 ```
